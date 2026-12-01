@@ -9,11 +9,11 @@ const botonMicrofono = document.querySelector("#boton-microfono");
 // La clave NO está aquí: la agrega la función de Netlify desde el archivo .env
 const urlApi = "/.netlify/functions/chat";
 const modelo = "gpt-4o-mini";
-const idioma = "es-PE"; // idioma de la voz y del micrófono: "es-PE", "es-MX", "es-ES"...
+const idioma = "es-MX"; // idioma de la voz y del micrófono (igual que el proyecto del profesor)
 
 const instrucciones = `Eres el asistente de StackLibris, una plataforma donde los estudiantes convierten sus apuntes en quizzes y practican con los quizzes de otros.
 Responde en español, breve y amable, en texto plano sin Markdown ni asteriscos.
-Usa buscar_quizzes para consultar los quizzes; no inventes quizzes, autores ni notas.
+Usa buscar_quizzes para consultar los quizzes; no inventes quizzes, autores ni notas. Si recomendar_quizzes no devuelve nada, intenta con buscar_quizzes antes de decir que no hay. Las preguntas por voz pueden llegar mal transcritas (por ejemplo "calculo uno" o sin tildes): interpreta el curso más parecido y búscalo. Si el usuario menciona varios cursos (por ejemplo cálculo, anatomía y física), búscalos todos y recomienda al menos uno de cada curso.
 Si el usuario pide una recomendación (por curso, materia, dificultad o nota), usa recomendar_quizzes y explica en una frase por qué le sirve cada uno.
 Si pregunta cuántas preguntas tiene un quiz, su nota o qué opinan otros, usa ver_detalle_quiz.
 Si pide guardar un quiz en favoritos, usa guardar_favorito. Si pide ver sus favoritos, usa ver_favoritos.
@@ -115,10 +115,38 @@ const resumenQuiz = (q) => ({ id: q.id, titulo: q.titulo, curso: q.curso, materi
 
 const publicados = () => obtenerQuizzes().filter((q) => q.estado === "Publicado");
 
+// Normaliza el texto: minúsculas, sin tildes y con números romanos ("cálculo 1" = "calculo i")
+const normalizar = (texto = "") =>
+  texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/\b(1|uno)\b/g, "i").replace(/\b(2|dos)\b/g, "ii").replace(/\b(3|tres)\b/g, "iii")
+    .replace(/[.,;:!?¿¡]/g, " ").trim();
+
+// Palabras que no ayudan a buscar (las dice la gente al hablar)
+const palabrasVacias = ["de", "del", "la", "el", "los", "las", "un", "una", "quiz", "quizzes", "curso", "cursos", "tema", "temas", "sobre", "quiero", "repasar", "practicar", "estudiar", "me", "gusta", "gustaria"];
+
+// Separa lo que dijo el usuario en temas: "cálculo 1 anatomía y física" → [calculo i] [anatomia] [fisica]
+// Los números (i, ii, iii) se quedan pegados al curso anterior.
+const separarTemas = (busqueda) => {
+  const temas = [];
+  for (const palabra of normalizar(busqueda).split(/[^a-z0-9]+/)) {
+    if (!palabra || palabrasVacias.includes(palabra) || palabra === "y" || palabra === "o" || palabra === "e") continue;
+    if (["i", "ii", "iii"].includes(palabra) && temas.length) temas[temas.length - 1].push(palabra);
+    else temas.push([palabra]);
+  }
+  return temas;
+};
+
+// Coincide si el quiz cumple ALGUNO de los temas pedidos ("cálculo 1" no trae "cálculo II")
+const coincide = (quiz, busqueda) => {
+  const palabrasQuiz = normalizar(`${quiz.titulo} ${quiz.curso} ${quiz.categoria} ${quiz.etiquetas.join(" ")}`).split(/[^a-z0-9]+/);
+  const temas = separarTemas(busqueda);
+  if (!temas.length) return true;
+  return temas.some((tema) => tema.every((palabra) => palabrasQuiz.some((p) => p === palabra || (palabra.length > 3 && p.startsWith(palabra)))));
+};
+
 const buscarQuizzesHerramienta = ({ buscar = "", dificultad = "" }) => {
-  const texto = buscar.toLowerCase();
   const resultado = publicados()
-    .filter((q) => `${q.titulo} ${q.curso} ${q.categoria} ${q.etiquetas.join(" ")}`.toLowerCase().includes(texto))
+    .filter((q) => coincide(q, buscar))
     .filter((q) => !dificultad || q.dificultad === dificultad)
     .map(resumenQuiz);
   return resultado.length ? resultado : { mensaje: "No encontré quizzes con esa búsqueda." };
@@ -126,15 +154,15 @@ const buscarQuizzesHerramienta = ({ buscar = "", dificultad = "" }) => {
 
 const recomendarQuizzesHerramienta = ({ materia = "", dificultad = "", estrellas_minimas = 0 }) => {
   const sesion = obtenerSesion();
-  const texto = materia.toLowerCase();
-  return publicados()
+  const resultado = publicados()
     .filter((q) => !sesion.completados.includes(q.id) && q.autor !== sesion.nombre)
-    .filter((q) => `${q.curso} ${q.categoria} ${q.titulo}`.toLowerCase().includes(texto))
+    .filter((q) => coincide(q, materia))
     .filter((q) => !dificultad || q.dificultad === dificultad)
     .filter((q) => q.estrellas >= estrellas_minimas)
     .sort((a, b) => b.estrellas - a.estrellas)
     .slice(0, 5)
     .map((q) => ({ ...resumenQuiz(q), descripcion: q.descripcion }));
+  return resultado.length ? resultado : { mensaje: "No hay recomendaciones con esos filtros. Prueba con buscar_quizzes." };
 };
 
 const verDetalleQuizHerramienta = ({ id }) => {
