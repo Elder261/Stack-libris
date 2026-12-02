@@ -15,7 +15,7 @@
 
     <div class="app-layout">
 
-        <!-- ===== SIDEBAR (se repite en todas las pantallas internas) ===== -->
+        <!-- ===== SIDEBAR ===== -->
         <aside class="sidebar">
             <a href="inicio.html" class="sidebar__logo">
                 <img src="../../img/Hero Media.png" alt="Logo StackLibris" width="28">
@@ -40,7 +40,7 @@
                     <svg class="sidebar__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/></svg>
                     Canjear Puntos
                 </a>
-                <a href="#" class="sidebar__link">
+                <a href="mi-progreso.html" class="sidebar__link">
                     <svg class="sidebar__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 6-6"/></svg>
                     Mi Progreso
                 </a>
@@ -87,128 +87,75 @@
             <main class="app-main">
 
                 <!-- Buscador -->
-                <form class="search-row" action="explorar.html" role="search">
+                <form class="search-row" onsubmit="event.preventDefault()" role="search">
                     <label for="buscar" class="search-row__label">Buscar</label>
                     <input type="search" id="buscar" name="q" class="field__input search-row__input" placeholder="Buscar por curso o tema...">
                 </form>
 
                 <section class="page-header">
-                    <h1 class="page-header__title">Resultados de búsqueda</h1>
+                    <h1 class="page-header__title" id="titulo-resultados-explorar">Resultados de búsqueda</h1>
                 </section>
 
                 <!-- Filtros -->
-                <nav class="chips" aria-label="Filtros">
-                    <a href="explorar.html" class="chip chip--active">Todos</a>
-                    <a href="#" class="chip">Matemáticas</a>
-                    <a href="#" class="chip">Ciencias</a>
-                    <a href="#" class="chip">5 estrellas</a>
-                    <a href="favoritos.html" class="chip">♥ Favoritos</a>
+                <nav class="chips" id="chips-explorar" aria-label="Filtros">
+                    <a href="#" class="chip chip--active" data-filtro="Todos">Todos</a>
+                    <a href="#" class="chip" data-filtro="Matemáticas">Matemáticas</a>
+                    <a href="#" class="chip" data-filtro="Ciencias">Ciencias</a>
+                    <a href="#" class="chip" data-filtro="5 estrellas">5 estrellas</a>
+                    <a href="#" class="chip chip--fav" data-filtro="Favoritos">♥ Favoritos</a>
                 </nav>
 
                 <div class="explore-layout">
-                    <!-- Resultados -->
-                    <section class="results-grid" aria-label="Quizzes encontrados">
-                    <article class="practice-card">
-                        <div class="practice-card__head">
-                            <h2 class="practice-card__title">Cálculo I - Derivadas</h2>
-                        </div>
-                        <p class="practice-card__meta">Por Alex Rivera <span class="practice-card__rating">★ 4.8 estrellas</span></p>
-                        <div class="practice-card__tags">
-                            <span class="tag">20 preguntas</span>
-                            <span class="tag tag--warning">Difícil</span>
-                        </div>
-                        <p class="practice-card__updated">Actualizado hace 3 días</p>
-                        <a href="quiz.html" class="btn btn--primary btn--block practice-card__btn">Comenzar quiz</a>
-                    </article>
-
-                    <article class="practice-card">
-                        <div class="practice-card__head">
-                            <h2 class="practice-card__title">Física Básica</h2>
-                        </div>
-                        <p class="practice-card__meta">Por Nico Rojas <span class="practice-card__rating">★ 4.9 estrellas</span></p>
-                        <div class="practice-card__tags">
-                            <span class="tag">10 preguntas</span>
-                            <span class="tag tag--warning">Difícil</span>
-                        </div>
-                        <p class="practice-card__updated">Actualizado hace 3 días</p>
-                        <a href="quiz.html" class="btn btn--dark btn--block practice-card__btn">Comenzar quiz</a>
-                    </article>
-
-                    <article class="practice-card">
-                        <div class="practice-card__head">
-                            <h2 class="practice-card__title">Anatomía</h2>
-                        </div>
-                        <p class="practice-card__meta">Por Alex Rivera <span class="practice-card__rating">★ 4.8 estrellas</span></p>
-                        <div class="practice-card__tags">
-                            <span class="tag">20 preguntas</span>
-                            <span class="tag tag--success">Ciencias</span>
-                        </div>
-                        <p class="practice-card__updated">Actualizado hace 3 días</p>
-                        <a href="quiz.html" class="btn btn--primary btn--block practice-card__btn">Comenzar quiz</a>
-                    </article>
-
-                    <article class="practice-card">
-                        <span class="practice-card__badge">Completado</span>
-                        <div class="practice-card__head">
-                            <h2 class="practice-card__title">Historia del Arte</h2>
-                        </div>
-                        <p class="practice-card__meta">Por Historia Arte <span class="practice-card__rating">★ 5 estrellas</span></p>
-                        <div class="practice-card__tags">
-                            <span class="tag">20 preguntas</span>
-                            <span class="tag tag--warning">Difícil</span>
-                        </div>
-                        <p class="practice-card__updated">Actualizado hace 3 días</p>
-                        <a href="quiz.html" class="btn btn--primary btn--block practice-card__btn">Comenzar quiz</a>
-                    </article>
-
-                    <article class="practice-card">
-                        <span class="practice-card__badge">Completado</span>
-                        <div class="practice-card__head">
-                            <h2 class="practice-card__title">Programación</h2>
-                        </div>
-                        <p class="practice-card__meta">Por Alex Piovena <span class="practice-card__rating">★ 4.8 estrellas</span></p>
-                        <div class="practice-card__tags">
-                            <span class="tag">15 preguntas</span>
-                            <span class="tag tag--success">Ciencias</span>
-                        </div>
-                        <p class="practice-card__updated">Actualizado hace 3 días</p>
-                        <a href="quiz.html" class="btn btn--primary btn--block practice-card__btn">Comenzar quiz</a>
-                    </article>
-
-                    <article class="practice-card">
-                        <span class="practice-card__badge">Completado</span>
-                        <div class="practice-card__head">
-                            <h2 class="practice-card__title">Química</h2>
-                        </div>
-                        <p class="practice-card__meta">Por Química Ana <span class="practice-card__rating">★ 4.8 estrellas</span></p>
-                        <div class="practice-card__tags">
-                            <span class="tag">12 preguntas</span>
-                            <span class="tag tag--success">Ciencias</span>
-                        </div>
-                        <p class="practice-card__updated">Actualizado hace 3 días</p>
-                        <span class="btn btn--disabled btn--block practice-card__btn" aria-disabled="true">Comenzar quiz</span>
-                    </article>
-                    </section>
+                    <!-- Resultados renderizados por quizzes.js -->
+                    <section class="results-grid" id="resultados-explorar" aria-label="Quizzes encontrados"></section>
 
                     <!-- Vista previa del quiz seleccionado -->
-                    <aside class="quiz-preview" aria-label="Vista previa del quiz">
-                        <h2 class="quiz-preview__title">Cálculo I - Derivadas</h2>
-                        <div class="quiz-preview__author">
-                            <span class="sidebar__avatar">AR</span>
-                            <p>Alex Rivera <small>Profesor Asociado</small></p>
-                        </div>
-                        <p class="quiz-preview__desc">Abarca temas clave como límites, derivadas y aplicaciones académicas, divididos en preguntas de opción múltiple con optimización. Perfecto para repasar tus conocimientos antes del parcial.</p>
-                        <div class="quiz-preview__tags">
-                            <span class="tag">Derivadas</span>
-                            <span class="tag">Optimización</span>
-                            <span class="tag tag--success">Ciencias</span>
-                        </div>
-                        <p class="quiz-preview__desc">20 preguntas</p>
-                        <a href="quiz.html" class="btn btn--primary btn--block btn--pill">Iniciar práctica</a>
-                    </aside>
+                    <aside class="quiz-preview" id="vista-previa-quiz" aria-label="Vista previa del quiz"></aside>
                 </div>
             </main>
         </div>
     </div>
+
+    <script src="../../js/localstorage.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/quizzes.js"></script>
+
+    <!-- ===== ASISTENTE DE VOZ ===== -->
+    <button type="button" class="asistente-boton" id="boton-chat" aria-label="Abrir asistente">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>
+    </button>
+
+    <section class="asistente-ventana" id="ventana-chat" hidden aria-label="Asistente StackLibris">
+        <div class="chat-head">
+            <span class="chat-head__avatar" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>
+            </span>
+            <div class="chat-head__texto"><strong>Asistente StackLibris</strong><span>Aquí para ayudarte</span></div>
+            <button type="button" class="chat-head__cerrar" id="boton-cerrar-chat" aria-label="Cerrar asistente">✕</button>
+        </div>
+        <div class="chat-msgs" id="mensajes">
+            <div class="chat-saludo">
+                <p class="chat-saludo__titulo" id="saludo-chat">¡Hola! 👋</p>
+                <p class="chat-saludo__texto">¿Qué te gustaría repasar hoy? Pregúntame lo que necesites.</p>
+            </div>
+            <div class="chat-sugerencias" id="sugerencias-chat">
+                <button type="button" class="chat-sugerencia">Ayúdame a estudiar un tema</button>
+                <button type="button" class="chat-sugerencia">Recomiéndame un quiz</button>
+                <button type="button" class="chat-sugerencia">¿Cuántos puntos tengo?</button>
+            </div>
+        </div>
+        <form class="chat-form" id="formulario-chat">
+            <input type="text" id="texto-chat" placeholder="Escribe tu mensaje..." autocomplete="off" required aria-label="Escribe tu mensaje">
+            <button type="button" class="chat-form__icono" id="boton-microfono" title="Pulsa y habla" aria-label="Hablar con el asistente">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg>
+            </button>
+            <button type="submit" class="chat-form__enviar" aria-label="Enviar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+            </button>
+        </form>
+    </section>
+
+    <script src="../../js/datos.js"></script>
+    <script src="../../js/agent.js"></script>
 </body>
 </html>
