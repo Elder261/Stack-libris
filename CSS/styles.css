@@ -3447,3 +3447,21 @@ button, input, select, textarea {
 .chat-form__icono svg, .chat-form__enviar svg { width: 18px; height: 18px; }
 #boton-microfono.escuchando { background: var(--color-error); color: var(--color-white); animation: pulso 1s infinite; }
 @keyframes pulso { 50% { opacity: 0.5; } }
+
+/* Etiqueta "Asistente" junto al botón flotante (para que se entienda qué es) */
+.asistente-boton::before {
+    content: "Asistente";
+    position: absolute;
+    right: 64px;
+    padding: 6px 12px;
+    font-family: var(--font-main);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-primary);
+    background: var(--color-white);
+    border: 1px solid #BFD4FE;
+    border-radius: 999px;
+    box-shadow: var(--shadow-md);
+    white-space: nowrap;
+    pointer-events: none;
+}
