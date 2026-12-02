@@ -12,7 +12,8 @@ const modelo = "gpt-4o-mini";
 const idioma = "es-MX"; // idioma de la voz y del micrófono (igual que el proyecto del profesor)
 
 const instrucciones = `Eres el asistente de StackLibris, una plataforma donde los estudiantes convierten sus apuntes en quizzes y practican con los quizzes de otros.
-Responde en español, breve y amable, en texto plano sin Markdown ni asteriscos.
+Responde en español, amable y MUY breve: máximo 3 frases cortas. Si el mensaje empieza con [voz], responde en máximo 2 frases porque se leerá en voz alta.
+Escribe en texto plano: sin Markdown, sin asteriscos, sin listas ni numeración. Si hay varias opciones, nombra como máximo 3 en una sola frase.
 Usa buscar_quizzes para consultar los quizzes; no inventes quizzes, autores ni notas. Si recomendar_quizzes no devuelve nada, intenta con buscar_quizzes antes de decir que no hay. Las preguntas por voz pueden llegar mal transcritas (por ejemplo "calculo uno" o sin tildes): interpreta el curso más parecido y búscalo. Si el usuario menciona varios cursos (por ejemplo cálculo, anatomía y física), búscalos todos y recomienda al menos uno de cada curso.
 Si el usuario pide una recomendación (por curso, materia, dificultad o nota), usa recomendar_quizzes y explica en una frase por qué le sirve cada uno.
 Si pregunta cuántas preguntas tiene un quiz, su nota o qué opinan otros, usa ver_detalle_quiz.
@@ -21,6 +22,9 @@ Si pregunta por los quizzes que él creó, usa ver_mis_quizzes.
 Si pregunta por sus puntos o qué puede canjear, usa ver_puntos.
 Si pregunta por su progreso, sus temas débiles o qué debería repasar, usa ver_progreso y propone uno o dos quizzes del tema más débil.
 Para canjear: primero di qué recompensa es y cuántos puntos cuesta, pide confirmación ("¿Confirmas canjear X por N puntos?") y SOLO después de que el usuario diga que sí usa canjear_recompensa.
+Después de recomendar o mostrar un quiz, termina con UNA pregunta de siguiente paso, por ejemplo: "¿Quieres ver qué opinan de él o lo guardo en favoritos?". Para empezarlo, indica que puede hacerlo con el botón Comenzar quiz en Explorar.
+Si el usuario es el autor del quiz y pregunta por sus reseñas, resume lo que opinan en 2 consejos concretos para mejorarlo.
+Si te piden algo que no puedes hacer, dilo en una frase e indica dónde hacerlo en la página: crear un quiz en Crear Quiz del menú lateral; comenzar un quiz en Explorar; ver gráficos en Mi Progreso; canjear en Canjear Puntos; planes en Premium.
 Hoy es ${new Date().toISOString().slice(0, 10)}.`;
 
 const mensajeError = "No pude conectar con el asistente.";
@@ -251,8 +255,19 @@ const herramientas = {
 
 
 // ===== Funciones =====
+// Quita el formato que a veces devuelve la IA (asteriscos, #, viñetas) para mostrarlo y leerlo limpio
+const limpiarTexto = (texto = "") =>
+  texto
+    .replace(/\*\*|__|`/g, "")
+    .replace(/^\s*#+\s*/gm, "")
+    .replace(/^\s*[-*•]\s+/gm, "")
+    .replace(/\*/g, "")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+
 const abrirOCerrarChat = () => {
   ventana.hidden = !ventana.hidden;
+  if (ventana.hidden) speechSynthesis.cancel(); // al cerrar el chat deja de hablar
 };
 
 const agregarMensaje = (texto, autor) => {
@@ -282,8 +297,8 @@ const llamarIA = async () => {
 };
 
 // Bucle del agente: mientras la IA pida herramientas, las ejecutamos y le devolvemos el resultado
-const pedirRespuesta = async (pregunta) => {
-  historial.push({ role: "user", content: pregunta });
+const pedirRespuesta = async (pregunta, porVoz = false) => {
+  historial.push({ role: "user", content: porVoz ? `[voz] ${pregunta}` : pregunta });
 
   let mensaje = await llamarIA();
   while (mensaje.tool_calls) {
@@ -297,7 +312,7 @@ const pedirRespuesta = async (pregunta) => {
   }
 
   historial.push(mensaje);
-  return mensaje.content;
+  return limpiarTexto(mensaje.content);
 };
 
 const hablar = (texto) => {
@@ -311,14 +326,34 @@ const hablar = (texto) => {
   speechSynthesis.speak(voz);
 };
 
+// Si el asistente pide confirmar, muestra botones Sí / No para no tener que repetirlo por voz
+const mostrarBotonesConfirmar = (porVoz) => {
+  const caja = document.createElement("div");
+  caja.className = "chat-sugerencias";
+  ["Sí, confirmo", "No, cancelar"].forEach((texto) => {
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "chat-sugerencia";
+    boton.textContent = texto;
+    boton.addEventListener("click", () => {
+      caja.remove();
+      enviarPregunta(texto, porVoz);
+    });
+    caja.appendChild(boton);
+  });
+  mensajes.appendChild(caja);
+  mensajes.scrollTop = mensajes.scrollHeight;
+};
+
 const enviarPregunta = async (pregunta, porVoz = false) => {
   agregarMensaje(pregunta, "user");
   mostrarPensando();
 
-  const respuesta = await pedirRespuesta(pregunta).catch(() => mensajeError);
+  const respuesta = await pedirRespuesta(pregunta, porVoz).catch(() => mensajeError);
 
   mensajes.lastElementChild.remove();
   agregarMensaje(respuesta, "bot");
+  if (/confirm/i.test(respuesta)) mostrarBotonesConfirmar(porVoz);
   if (porVoz) hablar(respuesta); // si preguntó con la voz, responde con voz
 };
 
@@ -340,6 +375,7 @@ let reconocedor = null;
 // Un clic: empieza a escuchar y, al hacer una pausa, envía la pregunta
 const escuchar = () => {
   if (reconocedor) return reconocedor.stop(); // segundo clic: termina y envía lo dicho
+  if (speechSynthesis.speaking) return speechSynthesis.cancel(); // si está hablando, el clic lo calla
   speechSynthesis.cancel(); // el asistente deja de hablar para no escucharse a sí mismo
 
   reconocedor = new Reconocimiento();
@@ -359,6 +395,14 @@ const escuchar = () => {
 
 // ===== Saludo y sugerencias =====
 document.querySelector("#saludo-chat").textContent = `¡Hola, ${obtenerSesion().nombre.split(" ")[0]}! 👋`;
+
+// En las páginas del creador, las sugerencias son preguntas para quien crea quizzes
+if (location.pathname.includes("/creador/")) {
+  const sugerenciasCreador = ["¿Cómo van mis quizzes?", "¿Qué opinan de mis quizzes?", "¿Cuántos puntos tengo?"];
+  document.querySelectorAll(".chat-sugerencia").forEach((boton, i) => {
+    if (sugerenciasCreador[i]) boton.textContent = sugerenciasCreador[i];
+  });
+}
 
 const usarSugerencia = (e) => {
   document.querySelector("#sugerencias-chat").hidden = true; // se ocultan después de usar una
