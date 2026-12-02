@@ -40,7 +40,7 @@
                     <svg class="sidebar__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/></svg>
                     Canjear Puntos
                 </a>
-                <a href="#" class="sidebar__link">
+                <a href="../estudiante/mi-progreso.html" class="sidebar__link">
                     <svg class="sidebar__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 6-6"/></svg>
                     Mi Progreso
                 </a>
@@ -97,10 +97,10 @@
                 </ol>
 
                 <section class="panel">
-                    <h2 class="section-title" style="margin-bottom: 0;">Los detalles de tu quiz</h2>
+                    <h2 class="section-title section-title--tight">Los detalles de tu quiz</h2>
                     <p class="panel__desc">Un buen contexto ayuda a tu comunidad a estudiar mejor.</p>
 
-                    <form action="mis-quizzes.html" class="form-grid">
+                    <form id="formulario-categorizar" action="mis-quizzes.html" class="form-grid">
                         <div class="field">
                             <label for="curso" class="field__label">Curso</label>
                             <select id="curso" name="curso" class="field__select" required>
@@ -117,14 +117,13 @@
                         </div>
 
                         <div class="field form-grid__full">
-                            <label for="etiqueta" class="field__label">Etiquetas</label>
-                            <div class="tag-input">
-                                <span class="tag-input__chip">matemáticas ×</span>
-                                <span class="tag-input__chip">cálculo ×</span>
-                                <span class="tag-input__chip">universidad ×</span>
-                                <input type="text" id="etiqueta" name="etiqueta" class="tag-input__field" placeholder="Añadir etiqueta...">
+                            <label for="campo-etiqueta" class="field__label">Etiquetas</label>
+                            <div class="tag-input" id="contenedor-etiquetas">
+                                <div id="lista-etiquetas" class="tag-input__list"></div>
+                                <input type="text" id="campo-etiqueta" name="etiqueta" class="tag-input__field" placeholder="Añadir etiqueta..." autocomplete="off">
                             </div>
-                            <p class="field__hint">Usa hasta 5 etiquetas para que tu quiz sea fácil de encontrar.</p>
+                            <p class="field__error" id="mensaje-error-etiqueta" role="alert"></p>
+                            <p class="field__hint" id="contador-etiquetas">Usa hasta 5 etiquetas para que tu quiz sea fácil de encontrar.</p>
                         </div>
 
                         <fieldset class="difficulty form-grid__full">
@@ -154,6 +153,10 @@
             </main>
         </div>
     </div>
+
+    <script src="../../js/localstorage.js"></script>
+    <script src="../../js/quizzes.js"></script>
+
     <!-- ===== ASISTENTE DE VOZ ===== -->
     <button type="button" class="asistente-boton" id="boton-chat" aria-label="Abrir asistente">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>
@@ -189,7 +192,6 @@
         </form>
     </section>
 
-    <script src="../../js/localstorage.js"></script>
     <script src="../../js/datos.js"></script>
     <script src="../../js/agent.js"></script>
 </body>
