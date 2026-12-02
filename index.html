@@ -21,12 +21,12 @@
             </a>
             
             <nav class="navbar__nav">
-                <a href="Pages/estudiante/explorar.html" class="navbar__link">Explorar quizzes</a>
-                <a href="Pages/creador/subir-apunte.html" class="navbar__link">Creador</a>
-                <a href="Pages/creador/canjear-puntos.html" class="navbar__link">Canjear Puntos</a>
+                <a href="Pages/estudiante/explorar.html" class="navbar__link" data-requiere-registro>Explorar quizzes</a>
+                <a href="Pages/creador/subir-apunte.html" class="navbar__link" data-requiere-registro>Creador</a>
+                <a href="Pages/creador/canjear-puntos.html" class="navbar__link" data-requiere-registro>Canjear Puntos</a>
             </nav>
 
-            <div class="navbar__actions">
+            <div class="navbar__actions" id="acciones-navbar-landing">
                 <a href="Pages/Auth/login.html" class="btn btn--text">Iniciar sesión</a>
                 <a href="Pages/Auth/Signup.html" class="btn btn--primary">Regístrate</a>
             </div>
@@ -42,12 +42,11 @@
                     <h1 class="hero__title">Apuntes que ayudan a entender. Preguntas que ayudan a avanzar.</h1>
                     <p class="hero__description">Descubre material creado por estudiantes, comparte lo que sabes y pon a prueba tus conocimientos con quizzes de la comunidad.</p>
                     <div class="hero__buttons">
-                        <a href="Pages/estudiante/explorar.html" class="btn btn--primary">Ver quizzes</a>
-                        <a href="Pages/creador/subir-apunte.html" class="btn btn--outline">Cargar apuntes</a>
+                        <a href="Pages/estudiante/explorar.html" class="btn btn--primary" data-requiere-registro>Ver quizzes</a>
+                        <a href="Pages/creador/subir-apunte.html" class="btn btn--outline" data-requiere-registro>Cargar apuntes</a>
                     </div>
                 </div>
                 <div class="hero__graphic">
-                    <!-- Representación del Mockup visual de la IA -->
                     <div class="mockup-card">
                         <div class="mockup-card__header">
                             <span class="mockup-card__dot"></span>
@@ -76,7 +75,7 @@
                 <div class="search-bar">
                     <span class="search-bar__icon">🔍</span>
                     <input type="text" class="search-bar__input" placeholder="Busca por asignatura, tema o examen...">
-                    <button class="btn btn--primary search-bar__btn">Buscar quizzes</button>
+                    <a href="Pages/estudiante/explorar.html" class="btn btn--primary search-bar__btn" data-requiere-registro>Buscar quizzes</a>
                 </div>
 
                 <div class="explore__grid-layout">
@@ -86,12 +85,12 @@
                         <p class="section-description">Busca en un catálogo de temarios universitarios organizados por facultad.</p>
                     </div>
                     <div class="categories-grid">
-                        <a href="Pages/estudiante/explorar.html" class="category-card"><span class="category-card__icon">📐</span> Matemáticas</a>
-                        <a href="Pages/estudiante/explorar.html" class="category-card"><span class="category-card__icon">🧪</span> Ciencias</a>
-                        <a href="Pages/estudiante/explorar.html" class="category-card"><span class="category-card__icon">📜</span> Historia</a>
-                        <a href="Pages/estudiante/explorar.html" class="category-card"><span class="category-card__icon">🎨</span> Arte</a>
-                        <a href="Pages/estudiante/explorar.html" class="category-card"><span class="category-card__icon">📚</span> Literatura</a>
-                        <a href="Pages/estudiante/explorar.html" class="category-card"><span class="category-card__icon">🏛️</span> Arquitectura</a>
+                        <a href="Pages/estudiante/explorar.html" class="category-card" data-requiere-registro><span class="category-card__icon">📐</span> Matemáticas</a>
+                        <a href="Pages/estudiante/explorar.html" class="category-card" data-requiere-registro><span class="category-card__icon">🧪</span> Ciencias</a>
+                        <a href="Pages/estudiante/explorar.html" class="category-card" data-requiere-registro><span class="category-card__icon">📜</span> Historia</a>
+                        <a href="Pages/estudiante/explorar.html" class="category-card" data-requiere-registro><span class="category-card__icon">🎨</span> Arte</a>
+                        <a href="Pages/estudiante/explorar.html" class="category-card" data-requiere-registro><span class="category-card__icon">📚</span> Literatura</a>
+                        <a href="Pages/estudiante/explorar.html" class="category-card" data-requiere-registro><span class="category-card__icon">🏛️</span> Arquitectura</a>
                     </div>
                 </div>
             </div>
@@ -133,11 +132,10 @@
                         <h2 class="section-title">Material listo para estudiar</h2>
                         <p class="section-description">Los apuntes más valorados por la comunidad de estudiantes.</p>
                     </div>
-                    <a href="Pages/estudiante/explorar.html" class="btn btn--outline">Ver todos los quizzes</a>
+                    <a href="Pages/estudiante/explorar.html" class="btn btn--outline" data-requiere-registro>Ver todos los quizzes</a>
                 </div>
 
                 <div class="quiz-grid">
-                    <!-- Tarjeta 1 -->
                     <div class="quiz-card">
                         <div class="quiz-card__cover"></div>
                         <div class="quiz-card__body">
@@ -149,7 +147,6 @@
                             </div>
                         </div>
                     </div>
-                    <!-- Tarjeta 2 -->
                     <div class="quiz-card">
                         <div class="quiz-card__cover"></div>
                         <div class="quiz-card__body">
@@ -161,7 +158,6 @@
                             </div>
                         </div>
                     </div>
-                    <!-- Tarjeta 3 -->
                     <div class="quiz-card">
                         <div class="quiz-card__cover"></div>
                         <div class="quiz-card__body">
@@ -184,8 +180,8 @@
                 <h2 class="cta-banner__title">Lo que aprendiste hoy puede ayudar a alguien mañana.</h2>
                 <p class="cta-banner__desc">Comienza a explorar materiales recomendados o sube tu contenido para generar recursos de estudio interactivos.</p>
                 <div class="cta-banner__buttons">
-                    <a href="Pages/creador/subir-apunte.html" class="btn btn--white">Subir apunte rápido</a>
-                    <a href="Pages/estudiante/explorar.html" class="btn btn--primary">Explorar quizzes</a>
+                    <a href="Pages/creador/subir-apunte.html" class="btn btn--white" data-requiere-registro>Subir apunte rápido</a>
+                    <a href="Pages/estudiante/explorar.html" class="btn btn--primary" data-requiere-registro>Explorar quizzes</a>
                 </div>
             </div>
         </section>
@@ -203,8 +199,8 @@
             <div class="footer__links">
                 <div class="footer__column">
                     <h4>Apuntes</h4>
-                    <a href="#">Buscar material</a>
-                    <a href="#">Quizzes populares</a>
+                    <a href="Pages/estudiante/explorar.html" data-requiere-registro>Buscar material</a>
+                    <a href="Pages/estudiante/explorar.html" data-requiere-registro>Quizzes populares</a>
                 </div>
                 <div class="footer__column">
                     <h4>Redes</h4>
@@ -223,6 +219,10 @@
             <p>&copy; 2026 StackLibris. Todos los derechos reservados.</p>
         </div>
     </footer>
+
+    <script src="js/localstorage.js"></script>
+    <script src="js/auth.js"></script>
+
     <!-- ===== ASISTENTE DE VOZ ===== -->
     <button type="button" class="asistente-boton" id="boton-chat" aria-label="Abrir asistente">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>
@@ -258,7 +258,6 @@
         </form>
     </section>
 
-    <script src="js/localstorage.js"></script>
     <script src="js/datos.js"></script>
     <script src="js/agent.js"></script>
 </body>

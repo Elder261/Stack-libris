@@ -8,3 +8,4 @@ const leerDatos = (clave, datosIniciales = []) => {
   if (!localStorage.getItem(clave) && datosIniciales !== null) guardarDatos(clave, datosIniciales);
   return JSON.parse(localStorage.getItem(clave));
 };
+
