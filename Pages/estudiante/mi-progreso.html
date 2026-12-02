@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Progreso - StackLibris</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- CSS principal -->
+    <link rel="stylesheet" href="../../CSS/styles.css">
+</head>
+<body class="bg-neutral">
+
+    <div class="app-layout">
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="sidebar">
+            <a href="inicio.html" class="sidebar__logo">
+                <img src="../../img/Hero Media.png" alt="Logo StackLibris" width="28">
+                <span>StackLibris</span>
+            </a>
+
+            <nav class="sidebar__nav" aria-label="Mi espacio">
+                <p class="sidebar__label">Mi espacio</p>
+                <a href="inicio.html" class="sidebar__link">
+                    <svg class="sidebar__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+                    Inicio
+                </a>
+                <a href="../creador/mis-quizzes.html" class="sidebar__link">
+                    <svg class="sidebar__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16M8 4v16M12 4l5 16M16 4l5 16"/></svg>
+                    Mis Quizzes
+                </a>
+                <a href="../creador/subir-apunte.html" class="sidebar__link">
+                    <svg class="sidebar__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+                    Crear Quiz
+                </a>
+                <a href="../creador/canjear-puntos.html" class="sidebar__link">
+                    <svg class="sidebar__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="13" rx="1"/><path d="M3 12h18M12 8v13M12 8c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/></svg>
+                    Canjear Puntos
+                </a>
+                <a href="mi-progreso.html" class="sidebar__link sidebar__link--active">
+                    <svg class="sidebar__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 6-6"/></svg>
+                    Mi Progreso
+                </a>
+                <a href="../creador/premium.html" class="sidebar__link">
+                    <svg class="sidebar__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4 4 5-6 5 6 4-4-2 11H5z"/></svg>
+                    Premium
+                </a>
+            </nav>
+
+            <div class="sidebar__promo">
+                <p class="sidebar__promo-title">✦ Aprender tiene premio</p>
+                <p class="sidebar__promo-text">Crea, practica y comparte. Cada paso suma puntos.</p>
+                <a href="../creador/canjear-puntos.html" class="sidebar__promo-link">Descubre tus recompensas →</a>
+            </div>
+
+            <div class="sidebar__user">
+                <span class="sidebar__avatar">LM</span>
+                <div>
+                    <p class="sidebar__user-name">Lucía Martínez</p>
+                    <p class="sidebar__user-role">Estudiante</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ===== CONTENIDO PRINCIPAL ===== -->
+        <div class="app-layout__content">
+
+            <header class="topbar">
+                <nav class="topbar__breadcrumb" aria-label="Ruta">
+                    <span>Mi espacio</span> <span>›</span> <strong>Mi Progreso</strong>
+                </nav>
+                <div class="topbar__actions">
+                    <a href="../creador/canjear-puntos.html" class="topbar__points">
+                        <svg class="topbar__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="6"/><circle cx="15" cy="15" r="6"/></svg>
+                        1.250 puntos
+                    </a>
+                    <a href="#" class="topbar__bell" aria-label="Notificaciones">
+                        <svg class="topbar__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"/></svg>
+                    </a>
+                </div>
+            </header>
+
+            <main class="app-main">
+
+                <!-- Encabezado con botón Premium -->
+                <section class="page-header page-header--row">
+                    <div>
+                        <h1 class="page-header__title">Mi Progreso</h1>
+                        <p class="page-header__desc">Analíticas avanzadas y rendimiento de tu estudio</p>
+                    </div>
+                    <a href="../creador/premium.html" class="topbar__premium progress-premium-btn">
+                        <svg class="topbar__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4 4 5-6 5 6 4-4-2 11H5z"/></svg>
+                        Premium
+                    </a>
+                </section>
+
+                <!-- 4 Tarjetas KPI -->
+                <section class="kpi-grid" aria-label="Indicadores de rendimiento">
+                    <article class="kpi-card">
+                        <div class="kpi-card__top">
+                            <span class="kpi-card__label">Precisión Promedio</span>
+                            <span class="kpi-card__icon kpi-card__icon--primary" aria-hidden="true">◎</span>
+                        </div>
+                        <p class="kpi-card__value">84%</p>
+                        <p class="kpi-card__delta kpi-card__delta--success">+12 pts en este mes</p>
+                    </article>
+
+                    <article class="kpi-card">
+                        <div class="kpi-card__top">
+                            <span class="kpi-card__label">Quizzes Resueltos</span>
+                            <span class="kpi-card__icon kpi-card__icon--primary" aria-hidden="true">▤</span>
+                        </div>
+                        <p class="kpi-card__value">38</p>
+                        <p class="kpi-card__delta">8 más que el mes anterior</p>
+                    </article>
+
+                    <article class="kpi-card">
+                        <div class="kpi-card__top">
+                            <span class="kpi-card__label">Racha de Estudio</span>
+                            <span class="kpi-card__icon kpi-card__icon--warning" aria-hidden="true">🔥</span>
+                        </div>
+                        <p class="kpi-card__value">7 días</p>
+                        <p class="kpi-card__delta">¡Sigue así, Lucía!</p>
+                    </article>
+
+                    <article class="kpi-card">
+                        <div class="kpi-card__top">
+                            <span class="kpi-card__label">Tiempo Invertido</span>
+                            <span class="kpi-card__icon kpi-card__icon--success" aria-hidden="true">◷</span>
+                        </div>
+                        <p class="kpi-card__value">14.2 hrs</p>
+                        <p class="kpi-card__delta">Aprendizaje constante</p>
+                    </article>
+                </section>
+
+                <!-- Evolución de Aciertos + Diagnóstico de IA -->
+                <section class="progress-middle" aria-label="Evolución y diagnóstico">
+                    <article class="panel">
+                        <h2 class="panel__title">Evolución de Aciertos (Últimos 30 días)</h2>
+                        <div class="chart-legend">
+                            <div class="chart-legend__items">
+                                <span class="chart-legend__item"><span class="chart-legend__line chart-legend__line--calc"></span> Cálculo</span>
+                                <span class="chart-legend__item"><span class="chart-legend__line chart-legend__line--fis"></span> Física</span>
+                                <span class="chart-legend__item"><span class="chart-legend__line chart-legend__line--quim"></span> Química</span>
+                            </div>
+                            <span class="field__hint">02–31 oct</span>
+                        </div>
+
+                        <svg viewBox="0 0 600 205" class="progress-chart__svg" role="img" aria-label="Evolución de aciertos en Cálculo, Física y Química">
+                            <!-- Eje Y y líneas guía -->
+                            <text x="28" y="20" text-anchor="end" class="chart-axis-text">100%</text>
+                            <line x1="38" y1="16" x2="582" y2="16" class="chart-grid-line"/>
+
+                            <text x="28" y="56" text-anchor="end" class="chart-axis-text">75%</text>
+                            <line x1="38" y1="52" x2="582" y2="52" class="chart-grid-line"/>
+
+                            <text x="28" y="92" text-anchor="end" class="chart-axis-text">50%</text>
+                            <line x1="38" y1="88" x2="582" y2="88" class="chart-grid-line"/>
+
+                            <text x="28" y="128" text-anchor="end" class="chart-axis-text">25%</text>
+                            <line x1="38" y1="124" x2="582" y2="124" class="chart-grid-line"/>
+
+                            <text x="28" y="164" text-anchor="end" class="chart-axis-text">0%</text>
+                            <line x1="38" y1="160" x2="582" y2="160" class="chart-grid-line"/>
+
+                            <!-- Línea Cálculo (azul sólida) -->
+                            <polyline fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                                points="42,74 96,65 150,70 204,54 258,56 312,46 366,50 420,38 474,40 528,32 578,24"/>
+
+                            <!-- Línea Química (verde punteada) -->
+                            <polyline fill="none" stroke="#10B981" stroke-width="2.5" stroke-dasharray="2 5" stroke-linecap="round"
+                                points="42,81 96,75 150,67 204,70 258,58 312,64 366,52 420,57 474,46 528,48 578,39"/>
+
+                            <!-- Línea Física (ámbar discontinua) -->
+                            <polyline fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="6 4" stroke-linecap="round"
+                                points="42,98 96,90 150,95 204,79 258,86 312,72 366,76 420,64 474,69 528,56 578,46"/>
+
+                            <!-- Eje X -->
+                            <text x="42" y="188" text-anchor="middle" class="chart-axis-text">02 oct</text>
+                            <text x="148" y="188" text-anchor="middle" class="chart-axis-text">08 oct</text>
+                            <text x="255" y="188" text-anchor="middle" class="chart-axis-text">14 oct</text>
+                            <text x="362" y="188" text-anchor="middle" class="chart-axis-text">20 oct</text>
+                            <text x="469" y="188" text-anchor="middle" class="chart-axis-text">26 oct</text>
+                            <text x="576" y="188" text-anchor="middle" class="chart-axis-text">31 oct</text>
+                        </svg>
+                    </article>
+
+                    <aside class="diagnosis-card" aria-label="Diagnóstico de IA">
+                        <h2 class="diagnosis-card__title">✦ Diagnóstico de IA</h2>
+                        <p class="diagnosis-card__intro">Tu próximo salto está en Cálculo y Física.</p>
+
+                        <div class="diagnosis-card__list">
+                            <div>
+                                <p class="diagnosis-card__topic">Integrales · 58% de dominio</p>
+                                <p class="diagnosis-card__tip">Refuerza el cambio de variable.</p>
+                            </div>
+                            <div>
+                                <p class="diagnosis-card__topic">Dinámica · 65% de dominio</p>
+                                <p class="diagnosis-card__tip">Practica diagramas de cuerpo libre.</p>
+                            </div>
+                        </div>
+
+                        <button type="button" id="boton-repasar-debil" class="btn btn--white btn--block btn--pill diagnosis-card__btn">Repasar tema débil</button>
+                    </aside>
+                </section>
+
+                <!-- Dominio por Tema + Historial Reciente de Quizzes -->
+                <section class="progress-bottom" aria-label="Detalle por tema e historial">
+                    <article class="panel">
+                        <h2 class="panel__title">Dominio por Tema</h2>
+
+                        <div class="mastery-list">
+                            <div class="mastery-item">
+                                <div class="mastery-item__head">
+                                    <span>Derivadas · Cálculo</span>
+                                    <strong class="mastery-item__pct mastery-item__pct--primary">92%</strong>
+                                </div>
+                                <div class="mastery-bar"><span class="mastery-bar__fill mastery-bar__fill--primary mastery-w-92"></span></div>
+                            </div>
+
+                            <div class="mastery-item">
+                                <div class="mastery-item__head">
+                                    <span>Integrales · Cálculo</span>
+                                    <strong class="mastery-item__pct mastery-item__pct--warning">58%</strong>
+                                </div>
+                                <div class="mastery-bar"><span class="mastery-bar__fill mastery-bar__fill--warning mastery-w-58"></span></div>
+                            </div>
+
+                            <div class="mastery-item">
+                                <div class="mastery-item__head">
+                                    <span>Dinámica · Física</span>
+                                    <strong class="mastery-item__pct mastery-item__pct--warning">65%</strong>
+                                </div>
+                                <div class="mastery-bar"><span class="mastery-bar__fill mastery-bar__fill--warning mastery-w-65"></span></div>
+                            </div>
+
+                            <div class="mastery-item">
+                                <div class="mastery-item__head">
+                                    <span>Enlaces químicos · Química</span>
+                                    <strong class="mastery-item__pct mastery-item__pct--success">82%</strong>
+                                </div>
+                                <div class="mastery-bar"><span class="mastery-bar__fill mastery-bar__fill--success mastery-w-82"></span></div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="panel">
+                        <h2 class="panel__title">Historial Reciente de Quizzes</h2>
+
+                        <div class="recent-history">
+                            <div class="recent-history__row">
+                                <div>
+                                    <p class="recent-history__title">Derivadas y aplicaciones</p>
+                                    <p class="recent-history__meta">31 oct 2026 · Cálculo</p>
+                                </div>
+                                <span class="tag tag--success">90%</span>
+                                <a href="resenas-quiz.html" class="app-section__link">Ver detalles</a>
+                            </div>
+
+                            <div class="recent-history__row">
+                                <div>
+                                    <p class="recent-history__title">Leyes de Newton</p>
+                                    <p class="recent-history__meta">30 oct 2026 · Física</p>
+                                </div>
+                                <span class="tag tag--warning">78%</span>
+                                <a href="resenas-quiz.html" class="app-section__link">Ver detalles</a>
+                            </div>
+
+                            <div class="recent-history__row">
+                                <div>
+                                    <p class="recent-history__title">Enlaces químicos</p>
+                                    <p class="recent-history__meta">29 oct 2026 · Química</p>
+                                </div>
+                                <span class="tag tag--success">82%</span>
+                                <a href="resenas-quiz.html" class="app-section__link">Ver detalles</a>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- ===== ASISTENTE DE IA ===== -->
+
+    <script src="../../js/localstorage.js"></script>
+    <script src="../../js/auth.js"></script>
+    <script src="../../js/quizzes.js"></script>
+
+    <!-- ===== ASISTENTE DE VOZ ===== -->
+    <button type="button" class="asistente-boton" id="boton-chat" aria-label="Abrir asistente">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>
+    </button>
+
+    <section class="asistente-ventana" id="ventana-chat" hidden aria-label="Asistente StackLibris">
+        <div class="chat-head">
+            <span class="chat-head__avatar" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>
+            </span>
+            <div class="chat-head__texto"><strong>Asistente StackLibris</strong><span>Aquí para ayudarte</span></div>
+            <button type="button" class="chat-head__cerrar" id="boton-cerrar-chat" aria-label="Cerrar asistente">✕</button>
+        </div>
+        <div class="chat-msgs" id="mensajes">
+            <div class="chat-saludo">
+                <p class="chat-saludo__titulo" id="saludo-chat">¡Hola! 👋</p>
+                <p class="chat-saludo__texto">¿Qué te gustaría repasar hoy? Pregúntame lo que necesites.</p>
+            </div>
+            <div class="chat-sugerencias" id="sugerencias-chat">
+                <button type="button" class="chat-sugerencia">Ayúdame a estudiar un tema</button>
+                <button type="button" class="chat-sugerencia">Recomiéndame un quiz</button>
+                <button type="button" class="chat-sugerencia">¿Cuántos puntos tengo?</button>
+            </div>
+        </div>
+        <form class="chat-form" id="formulario-chat">
+            <input type="text" id="texto-chat" placeholder="Escribe tu mensaje..." autocomplete="off" required aria-label="Escribe tu mensaje">
+            <button type="button" class="chat-form__icono" id="boton-microfono" title="Pulsa y habla" aria-label="Hablar con el asistente">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg>
+            </button>
+            <button type="submit" class="chat-form__enviar" aria-label="Enviar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+            </button>
+        </form>
+    </section>
+
+    <script src="../../js/datos.js"></script>
+    <script src="../../js/agent.js"></script>
+</body>
+</html>
