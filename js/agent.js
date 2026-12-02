@@ -19,6 +19,7 @@ Si pregunta cuántas preguntas tiene un quiz, su nota o qué opinan otros, usa v
 Si pide guardar un quiz en favoritos, usa guardar_favorito. Si pide ver sus favoritos, usa ver_favoritos.
 Si pregunta por los quizzes que él creó, usa ver_mis_quizzes.
 Si pregunta por sus puntos o qué puede canjear, usa ver_puntos.
+Si pregunta por su progreso, sus temas débiles o qué debería repasar, usa ver_progreso y propone uno o dos quizzes del tema más débil.
 Para canjear: primero di qué recompensa es y cuántos puntos cuesta, pide confirmación ("¿Confirmas canjear X por N puntos?") y SOLO después de que el usuario diga que sí usa canjear_recompensa.
 Hoy es ${new Date().toISOString().slice(0, 10)}.`;
 
@@ -99,6 +100,14 @@ const herramientasIA = [
   {
     type: "function",
     function: {
+      name: "ver_progreso",
+      description: "Devuelve la precisión promedio del estudiante y su dominio por tema, marcando los temas débiles.",
+      parameters: { type: "object", properties: {} },
+    },
+  },
+  {
+    type: "function",
+    function: {
       name: "canjear_recompensa",
       description: "Canjea una recompensa con los puntos del usuario. Úsala solo tras confirmación explícita.",
       parameters: { type: "object", properties: { id: { type: "number", description: "ID de la recompensa" } }, required: ["id"] },
@@ -113,7 +122,7 @@ const historial = [{ role: "system", content: instrucciones }];
 // ===== Herramientas (código real que se ejecuta) =====
 const resumenQuiz = (q) => ({ id: q.id, titulo: q.titulo, curso: q.curso, materia: q.categoria, autor: q.autor, estrellas: q.estrellas, preguntas: q.preguntas, dificultad: q.dificultad, intentos: q.intentos });
 
-const publicados = () => obtenerQuizzes().filter((q) => q.estado === "Publicado");
+const publicados = () => obtenerCatalogo().filter((q) => q.estado === "Publicado");
 
 // Normaliza el texto: minúsculas, sin tildes y con números romanos ("cálculo 1" = "calculo i")
 const normalizar = (texto = "") =>
@@ -166,7 +175,7 @@ const recomendarQuizzesHerramienta = ({ materia = "", dificultad = "", estrellas
 };
 
 const verDetalleQuizHerramienta = ({ id }) => {
-  const quiz = obtenerQuizzes().find((q) => q.id === id);
+  const quiz = obtenerCatalogo().find((q) => q.id === id);
   if (!quiz) return { error: "Ese quiz no existe." };
   const resenas = obtenerResenas().filter((r) => r.idQuiz === id);
   return { ...resumenQuiz(quiz), descripcion: quiz.descripcion, etiquetas: quiz.etiquetas, total_resenas: resenas.length, resenas };
@@ -184,14 +193,14 @@ const guardarFavoritoHerramienta = ({ id }) => {
 
 const verFavoritosHerramienta = () => {
   const sesion = obtenerSesion();
-  const favoritos = obtenerQuizzes().filter((q) => sesion.favoritos.includes(q.id)).map(resumenQuiz);
+  const favoritos = obtenerCatalogo().filter((q) => sesion.favoritos.includes(q.id)).map(resumenQuiz);
   return favoritos.length ? favoritos : { mensaje: "Todavía no tienes quizzes en favoritos." };
 };
 
 const verMisQuizzesHerramienta = () => {
   const sesion = obtenerSesion();
   const resenas = obtenerResenas();
-  const mios = obtenerQuizzes()
+  const mios = obtenerCatalogo()
     .filter((q) => q.autor === sesion.nombre)
     .map((q) => ({ ...resumenQuiz(q), estado: q.estado, resenas: resenas.filter((r) => r.idQuiz === q.id).length }));
   return mios.length ? mios : { mensaje: "Todavía no creaste quizzes." };
@@ -217,6 +226,17 @@ const canjearRecompensaHerramienta = ({ id }) => {
   return { ok: true, recompensa: recompensa.nombre, puntos_restantes: sesion.puntos };
 };
 
+// Progreso del estudiante (los mismos datos que muestra la página Mi Progreso)
+const verProgresoHerramienta = () => ({
+  precision_promedio: "84%",
+  temas: [
+    { tema: "Derivadas · Cálculo", dominio: "92%" },
+    { tema: "Integrales · Cálculo", dominio: "58% (tema débil)" },
+    { tema: "Dinámica · Física", dominio: "65% (tema débil)" },
+    { tema: "Enlaces químicos · Química", dominio: "82%" },
+  ],
+});
+
 const herramientas = {
   buscar_quizzes: buscarQuizzesHerramienta,
   recomendar_quizzes: recomendarQuizzesHerramienta,
@@ -225,6 +245,7 @@ const herramientas = {
   ver_favoritos: verFavoritosHerramienta,
   ver_mis_quizzes: verMisQuizzesHerramienta,
   ver_puntos: verPuntosHerramienta,
+  ver_progreso: verProgresoHerramienta,
   canjear_recompensa: canjearRecompensaHerramienta,
 };
 
