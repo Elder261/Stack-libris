@@ -3001,6 +3001,412 @@ button, input, select, textarea {
 }
 
 /* =========================================
+   EDICIÓN DE PREGUNTAS Y ETIQUETAS (JS)
+   ========================================= */
+#boton-agregar-pregunta {
+    margin-bottom: var(--space-md);
+}
+
+.icon-btn--save {
+    background-color: #D1FAE5;
+    color: var(--color-success);
+}
+
+.icon-btn--save:hover {
+    background-color: #A7F3D0;
+    color: #047857;
+}
+
+.question-edit__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.field__input--sm {
+    padding: 6px var(--space-sm);
+    font-size: 13px;
+}
+
+.question-edit__option-input {
+    flex: 1;
+    padding: 6px 10px;
+    font-size: 14px;
+}
+
+.question-edit__remove-opt {
+    border: none;
+    background: none;
+    color: var(--color-neutral);
+    font-size: 18px;
+    line-height: 1;
+    padding: 4px 6px;
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.question-edit__remove-opt:hover {
+    color: var(--color-error);
+    background-color: #FEE2E2;
+}
+
+.question-edit__add-opt {
+    grid-column: 1 / -1;
+    font-size: 13px;
+    padding: 8px var(--space-md);
+}
+
+.question-edit__error,
+.field__error {
+    color: var(--color-error);
+    font-size: var(--font-size-caption);
+    margin-top: var(--space-xs);
+}
+
+.empty-questions-msg {
+    text-align: center;
+    color: var(--color-neutral);
+    margin-bottom: var(--space-md);
+}
+
+.section-title--tight {
+    margin-bottom: 0;
+}
+
+.tag-input__list {
+    display: contents;
+}
+
+.tag-input:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.tag-input--error,
+.tag-input--error:focus-within {
+    border-color: var(--color-error);
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+.tag-input__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-sm);
+    background-color: #EBF2FF;
+    color: var(--color-primary);
+    font-size: var(--font-size-caption);
+    font-weight: 500;
+}
+
+.tag-input__remove {
+    border: none;
+    background: none;
+    color: var(--color-primary);
+    font-size: 15px;
+    line-height: 1;
+    padding: 0 2px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.tag-input__remove:hover {
+    color: var(--color-error);
+    background-color: rgba(239, 68, 68, 0.12);
+}
+
+/* =========================================
+   SUBIDA DE PDF Y FAVORITOS (EXPLORAR)
+   ========================================= */
+.dropzone--dragging {
+    background-color: #DBEAFE;
+    border-color: var(--color-primary);
+}
+
+.form-grid--spaced {
+    margin-top: var(--space-md);
+}
+
+.practice-card {
+    cursor: pointer;
+}
+
+.practice-card--selected {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.practice-card__fav {
+    color: var(--color-neutral);
+}
+
+.practice-card__fav--active {
+    color: var(--color-error);
+}
+
+/* =========================================
+   MI PROGRESO (ANALÍTICAS Y DIAGNÓSTICO IA)
+   ========================================= */
+.progress-premium-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-sm) var(--space-md);
+    font-size: 13px;
+}
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+}
+
+.kpi-card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-md) var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.kpi-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.kpi-card__label {
+    font-size: 12px;
+    color: var(--color-neutral);
+}
+
+.kpi-card__icon {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.kpi-card__icon--primary {
+    background-color: #EBF2FF;
+    color: var(--color-primary);
+}
+
+.kpi-card__icon--warning {
+    background-color: #FEF3C7;
+    color: var(--color-warning);
+}
+
+.kpi-card__icon--success {
+    background-color: #D1FAE5;
+    color: var(--color-success);
+}
+
+.kpi-card__value {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.kpi-card__delta {
+    font-size: 12px;
+    color: var(--color-neutral);
+}
+
+.kpi-card__delta--success {
+    color: var(--color-success);
+    font-weight: 600;
+}
+
+.progress-middle,
+.progress-bottom {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+    margin-bottom: var(--space-lg);
+}
+
+.chart-legend {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin: var(--space-sm) 0 var(--space-md);
+    font-size: 12px;
+    color: var(--color-neutral);
+}
+
+.chart-legend__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+}
+
+.chart-legend__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.chart-legend__line {
+    width: 16px;
+    height: 0;
+    border-top: 2.5px solid var(--color-primary);
+}
+
+.chart-legend__line--fis {
+    border-top-style: dashed;
+    border-top-color: var(--color-warning);
+}
+
+.chart-legend__line--quim {
+    border-top-style: dotted;
+    border-top-color: var(--color-success);
+}
+
+.progress-chart__svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.chart-axis-text {
+    font-size: 11px;
+    fill: var(--color-neutral);
+}
+
+.chart-grid-line {
+    stroke: var(--color-border);
+    stroke-width: 1;
+}
+
+.diagnosis-card {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.diagnosis-card__title {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.diagnosis-card__intro {
+    font-size: 14px;
+    opacity: 0.95;
+}
+
+.diagnosis-card__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.diagnosis-card__topic {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.diagnosis-card__tip {
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+.diagnosis-card__btn {
+    margin-top: auto;
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.mastery-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+}
+
+.mastery-item__head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: var(--space-xs);
+}
+
+.mastery-item__pct--primary { color: var(--color-primary); }
+.mastery-item__pct--warning { color: var(--color-warning); }
+.mastery-item__pct--success { color: var(--color-success); }
+
+.mastery-bar {
+    height: 8px;
+    border-radius: 999px;
+    background-color: var(--color-bg-general);
+    overflow: hidden;
+}
+
+.mastery-bar__fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+}
+
+.mastery-bar__fill--primary { background-color: var(--color-primary); }
+.mastery-bar__fill--warning { background-color: var(--color-warning); }
+.mastery-bar__fill--success { background-color: var(--color-success); }
+
+.mastery-w-92 { width: 92%; }
+.mastery-w-58 { width: 58%; }
+.mastery-w-65 { width: 65%; }
+.mastery-w-82 { width: 82%; }
+
+.recent-history {
+    display: flex;
+    flex-direction: column;
+    margin-top: var(--space-sm);
+}
+
+.recent-history__row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-md) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.recent-history__row:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.recent-history__row > div {
+    flex: 1;
+}
+
+.recent-history__title {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.recent-history__meta {
+    font-size: 12px;
+    color: var(--color-neutral);
+}
+
+/* =========================================
    ASISTENTE DE VOZ (chat flotante)
    ========================================= */
 .asistente-boton { position: fixed; right: var(--space-lg); bottom: var(--space-lg); z-index: 40; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; color: var(--color-white); background: var(--color-primary); border: 0; border-radius: 50%; cursor: pointer; box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35); transition: background-color 0.3s, transform 0.3s; }
