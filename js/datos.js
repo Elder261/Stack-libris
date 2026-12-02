@@ -39,8 +39,13 @@ const recompensasIniciales = [
 const sesionInicial = { nombre: "Lucía Martínez", correo: "estudiante@upc.edu.pe", puntos: 1250, favoritos: [8, 9, 7], completados: [4, 5, 6, 7] };
 
 // ===== Funciones para leer los datos =====
-const obtenerQuizzes = () => leerDatos("sl_quizzes", quizzesIniciales);
+const obtenerCatalogo = () => leerDatos("sl_quizzes", quizzesIniciales);
 const obtenerResenas = () => leerDatos("sl_resenas", resenasIniciales);
 const obtenerRecompensas = () => leerDatos("sl_recompensas", recompensasIniciales);
-const obtenerSesion = () => leerDatos("sl_sesion_actual", sesionInicial);
+// Usa el nombre del usuario que inició sesión (auth.js guarda "stacklibris_sesion_actual")
+const obtenerSesion = () => {
+  const sesion = leerDatos("sl_sesion_actual", sesionInicial);
+  const login = JSON.parse(localStorage.getItem("stacklibris_sesion_actual") || "null");
+  return login ? { ...sesion, nombre: login.nombre, correo: login.correo } : sesion;
+};
 const obtenerCanjes = () => leerDatos("sl_canjes", [{ recompensa: "Planificador de exámenes", costo: 200, fecha: "2026-09-30" }]);
